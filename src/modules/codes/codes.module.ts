@@ -1,0 +1,11 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { CodesService } from './codes.service';
+import { Code } from './entities/code.entity';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Code])],
+  providers: [CodesService],
+  exports: [CodesService],
+})
+export class CodesModule {}
